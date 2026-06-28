@@ -66,3 +66,16 @@ test("remainingCount counts only undone todos", () => {
   list = todo.toggleTodo(list, 1);
   assert.strictEqual(todo.remainingCount(list), 1);
 });
+
+test("theme uses the green accent color, not the old indigo", () => {
+  const html = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
+
+  // The header should be painted with the green accent.
+  assert.match(html, /h1\s*{[^}]*background:\s*#16a34a/i);
+
+  // Every primary accent should be green and no indigo should remain.
+  assert.ok(html.includes("#16a34a"), "green accent (#16a34a) should be present");
+  assert.ok(!/#5b5fef/i.test(html), "old indigo accent (#5b5fef) should be gone");
+  assert.ok(!/#4a4ed8/i.test(html), "old indigo hover (#4a4ed8) should be gone");
+  assert.ok(!/#ececff/i.test(html), "old indigo tint (#ececff) should be gone");
+});
