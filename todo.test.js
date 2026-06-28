@@ -66,3 +66,23 @@ test("remainingCount counts only undone todos", () => {
   list = todo.toggleTodo(list, 1);
   assert.strictEqual(todo.remainingCount(list), 1);
 });
+
+test("accent color is orange, not purple", () => {
+  const html = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
+
+  // The old purple palette must be gone entirely.
+  const purples = ["#5b5fef", "#4a4ed8", "#ececff"];
+  for (const purple of purples) {
+    assert.ok(
+      !html.toLowerCase().includes(purple),
+      `purple color ${purple} should no longer appear in index.html`
+    );
+  }
+
+  // The header should now use the orange accent.
+  assert.match(
+    html,
+    /h1\s*\{[^}]*background:\s*#f5871f/i,
+    "header background should be the orange accent #f5871f"
+  );
+});
